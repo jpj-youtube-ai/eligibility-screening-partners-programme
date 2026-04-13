@@ -132,7 +132,11 @@ function generateComparisonHTML(data, months) {
   const channelNames = Object.keys(data).sort();
   const totalCreators = channelNames.length;
 
-  const dateRange = `${months[0].display} \u2014 ${months[months.length - 1].display} ${months[months.length - 1].year}`;
+  const startYear = months[0].year;
+  const endYear = months[months.length - 1].year;
+  const dateRange = startYear === endYear
+    ? `${months[0].display} \u2014 ${months[months.length - 1].display} ${endYear}`
+    : `${months[0].display} ${startYear} \u2014 ${months[months.length - 1].display} ${endYear}`;
 
   function fmt(n) {
     return (n || 0).toLocaleString('en-US');
@@ -168,7 +172,7 @@ function generateComparisonHTML(data, months) {
     return `      <div class="partner-card" data-status="${status}">
         <div class="card-header">
           <div class="card-title">
-            <a href="${sullyUrl}" target="_blank" class="channel-name">${name}</a>
+            <a href="${sullyUrl}" target="_blank" rel="noopener noreferrer" class="channel-name">${name}</a>
             <span class="game-label">\u2014 Sea of Thieves</span>
           </div>
           <span class="badge ${badgeClass}">${badgeText}</span>
