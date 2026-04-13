@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea of Thieves Partner Programme — Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sot-bg: #0a0e14;
+    --sot-bg-card: #111820;
+    --sot-bg-row: #141c26;
+    --sot-bg-row-alt: #0f1620;
+    --sot-gold: #c9a44a;
+    --sot-gold-light: #e4c76e;
+    --sot-gold-dim: #8a6d2b;
+    --sot-teal: #2cb49c;
+    --sot-teal-dark: #1a7a6a;
+    --sot-navy: #1a2535;
+    --sot-navy-light: #243040;
+    --sot-text: #d4cfc0;
+    --sot-text-dim: #7a7568;
+    --sot-text-bright: #f0ead8;
+    --sot-green: #3db86a;
+    --sot-green-bg: rgba(61, 184, 106, 0.12);
+    --sot-red: #c94444;
+    --sot-red-bg: rgba(201, 68, 68, 0.12);
+    --sot-border: rgba(201, 164, 74, 0.15);
+    --sot-border-strong: rgba(201, 164, 74, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sot-bg);
+    color: var(--sot-text);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(44, 180, 156, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(201, 164, 74, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .report-header {
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+  }
+
+  .report-header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sot-gold), transparent);
+    margin: 30px auto 0;
+  }
+
+  .report-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--sot-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-shadow: 0 2px 20px rgba(201, 164, 74, 0.2);
+  }
+
+  .report-subtitle {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--sot-text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .report-period {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--sot-teal);
+    margin-top: 16px;
+  }
+
+  .requirements-banner {
+    background: var(--sot-bg-card);
+    border: 1px solid var(--sot-border);
+    border-radius: 4px;
+    padding: 24px 32px;
+    margin: 0 auto 40px;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .req-item { text-align: center; }
+
+  .req-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sot-text-dim);
+    margin-bottom: 6px;
+  }
+
+  .req-value {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--sot-gold-light);
+  }
+
+  .req-unit {
+    font-size: 13px;
+    color: var(--sot-text-dim);
+    font-weight: 400;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .summary-card {
+    background: var(--sot-bg-card);
+    border: 1px solid var(--sot-border);
+    border-radius: 4px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .summary-card .num {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--sot-text-bright);
+  }
+
+  .summary-card .num.green { color: var(--sot-green); }
+  .summary-card .num.red { color: var(--sot-red); }
+  .summary-card .num.gold { color: var(--sot-gold); }
+
+  .summary-card .label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sot-text-dim);
+    margin-top: 4px;
+    font-family: 'Cinzel', serif;
+  }
+
+  .table-wrapper {
+    background: var(--sot-bg-card);
+    border: 1px solid var(--sot-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .table-header-bar {
+    background: linear-gradient(135deg, var(--sot-navy) 0%, var(--sot-navy-light) 100%);
+    border-bottom: 2px solid var(--sot-gold-dim);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-header-bar h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--sot-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .table-header-bar .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--sot-text-dim);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  thead th {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sot-gold-dim);
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--sot-border-strong);
+    position: sticky;
+    top: 0;
+    background: var(--sot-bg-card);
+    white-space: nowrap;
+  }
+
+  thead th.center { text-align: center; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--sot-border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:nth-child(odd) { background: var(--sot-bg-row); }
+  tbody tr:nth-child(even) { background: var(--sot-bg-row-alt); }
+  tbody tr:hover { background: rgba(44, 180, 156, 0.05); }
+
+  td {
+    padding: 12px 16px;
+    vertical-align: middle;
+  }
+
+  td.channel-name {
+    font-family: 'Crimson Text', serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--sot-text-bright);
+    white-space: nowrap;
+  }
+
+  td.channel-name a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  td.channel-name a:hover {
+    color: var(--sot-teal);
+    border-bottom-color: var(--sot-teal);
+  }
+
+  td.num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    color: var(--sot-text);
+  }
+
+  td.num.hours-watched { color: var(--sot-gold-light); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pill.pass {
+    background: var(--sot-green-bg);
+    color: var(--sot-green);
+    border: 1px solid rgba(61, 184, 106, 0.25);
+  }
+
+  .pill.fail {
+    background: var(--sot-red-bg);
+    color: var(--sot-red);
+    border: 1px solid rgba(201, 68, 68, 0.25);
+  }
+
+  td.highlight-green { color: var(--sot-green) !important; }
+  td.highlight-red { color: var(--sot-red) !important; }
+
+  .report-footer {
+    text-align: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sot-border);
+    font-size: 13px;
+    color: var(--sot-text-dim);
+    font-style: italic;
+  }
+
+  .report-footer a {
+    color: var(--sot-teal);
+    text-decoration: none;
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: var(--sot-text-dim);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+  }
+
+  .legend-swatch.green { background: var(--sot-green); }
+  .legend-swatch.red { background: var(--sot-red); }
+  .legend-swatch.gold { background: var(--sot-gold); }
+
+  @media (max-width: 900px) {
+    .table-wrapper { overflow-x: auto; }
+    table { min-width: 600px; }
+    .container { padding: 20px 12px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="report-header">
+    <div class="report-title">Partner Programme<br>Report</div>
+    <div class="report-subtitle">Sea of Thieves &mdash; Streaming Requirements</div>
+    <div class="report-period">2026january &bull; Generated April 13, 2026</div>
+  </div>
+
+  <div class="requirements-banner">
+    <div class="req-item">
+      <div class="req-label">Average Viewers</div>
+      <div class="req-value">&ge;30</div>
+    </div>
+    <div class="req-item">
+      <div class="req-label">Hours Streamed</div>
+      <div class="req-value">&ge;20 <span class="req-unit">hrs/month</span></div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="num gold">138</div>
+      <div class="label">Total Creators</div>
+    </div>
+    <div class="summary-card">
+      <div class="num green">68</div>
+      <div class="label">Meeting Reqs</div>
+    </div>
+    <div class="summary-card">
+      <div class="num red">70</div>
+      <div class="label">Not Meeting</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch green"></div> Meets requirement</div>
+    <div class="legend-item"><div class="legend-swatch red"></div> Below requirement</div>
+    <div class="legend-item"><div class="legend-swatch gold"></div> Hours watched</div>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-header-bar">
+      <h2>Creator Performance &mdash; 2026january</h2>
+      <span class="count">138 creators</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Creator</th>
+          <th class="center">Avg Viewers</th>
+          <th class="center">Hrs Streamed</th>
+          <th class="center">&#9733; Hrs Watched</th>
+          <th class="center">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/1988drakel/2026january" target="_blank">1988drakel</a></td>
+          <td class="num highlight-green">50</td>
+          <td class="num highlight-green">24</td>
+          <td class="num hours-watched">4,973</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/2old4stream/2026january" target="_blank">2old4stream</a></td>
+          <td class="num highlight-green">94</td>
+          <td class="num highlight-red">9</td>
+          <td class="num hours-watched">3,150</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/aatonz/2026january" target="_blank">aatonz</a></td>
+          <td class="num highlight-green">67</td>
+          <td class="num highlight-green">62</td>
+          <td class="num hours-watched">7,762</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/thegeenee/2026january" target="_blank">thegeenee</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ashinyray/2026january" target="_blank">ashinyray</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/aussieantics/2026january" target="_blank">aussieantics</a></td>
+          <td class="num highlight-green">3,233</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">668,572</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/awecoop/2026january" target="_blank">awecoop</a></td>
+          <td class="num highlight-green">36</td>
+          <td class="num highlight-green">24</td>
+          <td class="num hours-watched">5,140</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/beardageddon/2026january" target="_blank">beardageddon</a></td>
+          <td class="num highlight-green">475</td>
+          <td class="num highlight-green">95</td>
+          <td class="num hours-watched">76,158</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/behavingbeardly/2026january" target="_blank">behavingbeardly</a></td>
+          <td class="num highlight-green">219</td>
+          <td class="num highlight-green">83</td>
+          <td class="num hours-watched">34,015</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/blurbs/2026january" target="_blank">blurbs</a></td>
+          <td class="num highlight-green">107</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">5,632</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/boxyfresh/2026january" target="_blank">boxyfresh</a></td>
+          <td class="num highlight-green">1,124</td>
+          <td class="num highlight-green">54</td>
+          <td class="num hours-watched">141,922</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ligadojorel/2026january" target="_blank">ligadojorel</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/cjshiz/2026january" target="_blank">cjshiz</a></td>
+          <td class="num highlight-green">218</td>
+          <td class="num highlight-green">142</td>
+          <td class="num hours-watched">53,001</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/cobbobles/2026january" target="_blank">cobbobles</a></td>
+          <td class="num highlight-green">135</td>
+          <td class="num highlight-green">90</td>
+          <td class="num hours-watched">27,731</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">15</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/cocoontelevision/2026january" target="_blank">cocoontelevision</a></td>
+          <td class="num highlight-green">90</td>
+          <td class="num highlight-green">46</td>
+          <td class="num hours-watched">6,851</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">16</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/captain_falcore/2026january" target="_blank">captain_falcore</a></td>
+          <td class="num highlight-green">243</td>
+          <td class="num highlight-green">40</td>
+          <td class="num hours-watched">16,412</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">17</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/dreadpiratedoug/2026january" target="_blank">dreadpiratedoug</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">18</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/eikarrramba/2026january" target="_blank">eikarrramba</a></td>
+          <td class="num highlight-green">116</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">18,253</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">19</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/elmuchach0/2026january" target="_blank">elmuchach0</a></td>
+          <td class="num highlight-green">114</td>
+          <td class="num highlight-green">86</td>
+          <td class="num hours-watched">10,536</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">20</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/exodusablaze/2026january" target="_blank">exodusablaze</a></td>
+          <td class="num highlight-red">13</td>
+          <td class="num highlight-red">2</td>
+          <td class="num hours-watched">667</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">21</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/freyline/2026january" target="_blank">freyline</a></td>
+          <td class="num highlight-red">20</td>
+          <td class="num highlight-green">27</td>
+          <td class="num hours-watched">1,216</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">22</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/gtimetv/2026january" target="_blank">gtimetv</a></td>
+          <td class="num highlight-green">4,303</td>
+          <td class="num highlight-red">1</td>
+          <td class="num hours-watched">1,679,433</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">23</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/goldiesg/2026january" target="_blank">goldiesg</a></td>
+          <td class="num highlight-green">69</td>
+          <td class="num highlight-green">69</td>
+          <td class="num hours-watched">5,090</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">24</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/toxiesinclaire/2026january" target="_blank">toxiesinclaire</a></td>
+          <td class="num highlight-green">117</td>
+          <td class="num highlight-green">73</td>
+          <td class="num hours-watched">8,587</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">25</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/pufferson/2026january" target="_blank">pufferson</a></td>
+          <td class="num highlight-green">142</td>
+          <td class="num highlight-green">109</td>
+          <td class="num hours-watched">25,106</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">26</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/hitbotc/2026january" target="_blank">hitbotc</a></td>
+          <td class="num highlight-green">285</td>
+          <td class="num highlight-red">7</td>
+          <td class="num hours-watched">53,317</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">27</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/hwmalk/2026january" target="_blank">hwmalk</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">28</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/iannatv/2026january" target="_blank">iannatv</a></td>
+          <td class="num highlight-green">76</td>
+          <td class="num highlight-red">2</td>
+          <td class="num hours-watched">17,094</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">29</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/idbz/2026january" target="_blank">idbz</a></td>
+          <td class="num highlight-green">189</td>
+          <td class="num highlight-green">177</td>
+          <td class="num hours-watched">47,636</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">30</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/impernal/2026january" target="_blank">impernal</a></td>
+          <td class="num highlight-green">30</td>
+          <td class="num highlight-green">65</td>
+          <td class="num hours-watched">6,010</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">31</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/sigy/2026january" target="_blank">sigy</a></td>
+          <td class="num highlight-green">435</td>
+          <td class="num highlight-green">32</td>
+          <td class="num hours-watched">14,043</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">32</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/jackdarius/2026january" target="_blank">jackdarius</a></td>
+          <td class="num highlight-green">245</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">39,620</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">33</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/jonbardcore/2026january" target="_blank">jonbardcore</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">34</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/kingdomofmachine/2026january" target="_blank">kingdomofmachine</a></td>
+          <td class="num highlight-red">23</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">428</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">35</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/kaidawrath/2026january" target="_blank">kaidawrath</a></td>
+          <td class="num highlight-green">31</td>
+          <td class="num highlight-red">18</td>
+          <td class="num hours-watched">3,972</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">36</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/kharites_/2026january" target="_blank">kharites_</a></td>
+          <td class="num highlight-green">77</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">250</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">37</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/krotukk/2026january" target="_blank">krotukk</a></td>
+          <td class="num highlight-green">422</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">29,656</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">38</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ladyharadaniwa/2026january" target="_blank">ladyharadaniwa</a></td>
+          <td class="num highlight-green">80</td>
+          <td class="num highlight-green">34</td>
+          <td class="num hours-watched">7,858</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">39</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ldsylvr/2026january" target="_blank">ldsylvr</a></td>
+          <td class="num highlight-green">203</td>
+          <td class="num highlight-green">68</td>
+          <td class="num hours-watched">32,518</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">40</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/lelelein/2026january" target="_blank">lelelein</a></td>
+          <td class="num highlight-green">65</td>
+          <td class="num highlight-green">36</td>
+          <td class="num hours-watched">3,270</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">41</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/miffoo/2026january" target="_blank">miffoo</a></td>
+          <td class="num highlight-green">201</td>
+          <td class="num highlight-green">131</td>
+          <td class="num hours-watched">43,066</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">42</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/miguelink/2026january" target="_blank">miguelink</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">43</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/monkyjv/2026january" target="_blank">monkyjv</a></td>
+          <td class="num highlight-green">34</td>
+          <td class="num highlight-green">61</td>
+          <td class="num hours-watched">8,420</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">44</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/murmoshow/2026january" target="_blank">murmoshow</a></td>
+          <td class="num highlight-green">96</td>
+          <td class="num highlight-green">36</td>
+          <td class="num hours-watched">10,494</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">45</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/mystiqux/2026january" target="_blank">mystiqux</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">46</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/nateacuiki/2026january" target="_blank">nateacuiki</a></td>
+          <td class="num highlight-green">173</td>
+          <td class="num highlight-green">52</td>
+          <td class="num hours-watched">14,727</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">47</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ophieirl/2026january" target="_blank">ophieirl</a></td>
+          <td class="num highlight-green">35</td>
+          <td class="num highlight-green">60</td>
+          <td class="num hours-watched">4,511</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">48</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/pace22/2026january" target="_blank">pace22</a></td>
+          <td class="num highlight-green">222</td>
+          <td class="num highlight-green">70</td>
+          <td class="num hours-watched">48,380</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">49</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/phuzzybond/2026january" target="_blank">phuzzybond</a></td>
+          <td class="num highlight-green">483</td>
+          <td class="num highlight-green">60</td>
+          <td class="num hours-watched">75,725</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">50</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/itsplushka/2026january" target="_blank">itsplushka</a></td>
+          <td class="num highlight-green">81</td>
+          <td class="num highlight-green">20</td>
+          <td class="num hours-watched">9,718</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">51</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/poisonhearrt/2026january" target="_blank">poisonhearrt</a></td>
+          <td class="num highlight-red">24</td>
+          <td class="num highlight-green">57</td>
+          <td class="num hours-watched">1,700</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">52</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/procedural_/2026january" target="_blank">procedural_</a></td>
+          <td class="num highlight-green">129</td>
+          <td class="num highlight-green">75</td>
+          <td class="num hours-watched">9,709</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">53</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/repaz/2026january" target="_blank">repaz</a></td>
+          <td class="num highlight-green">1,106</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">356,670</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">54</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/rocketmankian/2026january" target="_blank">rocketmankian</a></td>
+          <td class="num highlight-green">144</td>
+          <td class="num highlight-green">97</td>
+          <td class="num hours-watched">26,520</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">55</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/saika/2026january" target="_blank">saika</a></td>
+          <td class="num highlight-green">49</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">4,662</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">56</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/samy/2026january" target="_blank">samy</a></td>
+          <td class="num highlight-green">38</td>
+          <td class="num highlight-red">9</td>
+          <td class="num hours-watched">2,212</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">57</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/sandromeda/2026january" target="_blank">sandromeda</a></td>
+          <td class="num highlight-green">134</td>
+          <td class="num highlight-green">95</td>
+          <td class="num hours-watched">13,970</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">58</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/i_am_scorer/2026january" target="_blank">i_am_scorer</a></td>
+          <td class="num highlight-red">17</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">390</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">59</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/seaofconcepts/2026january" target="_blank">seaofconcepts</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">60</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/sicko1/2026january" target="_blank">sicko1</a></td>
+          <td class="num highlight-green">39</td>
+          <td class="num highlight-green">119</td>
+          <td class="num hours-watched">5,035</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">61</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/smexi/2026january" target="_blank">smexi</a></td>
+          <td class="num highlight-green">87</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">6,691</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">62</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/sotus/2026january" target="_blank">sotus</a></td>
+          <td class="num highlight-green">36</td>
+          <td class="num highlight-green">20</td>
+          <td class="num hours-watched">4,780</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">63</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/spammals/2026january" target="_blank">spammals</a></td>
+          <td class="num highlight-red">26</td>
+          <td class="num highlight-red">18</td>
+          <td class="num hours-watched">2,327</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">64</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/spar/2026january" target="_blank">spar</a></td>
+          <td class="num highlight-green">88</td>
+          <td class="num highlight-green">155</td>
+          <td class="num hours-watched">15,314</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">65</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/spuleta/2026january" target="_blank">spuleta</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">66</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/synn/2026january" target="_blank">synn</a></td>
+          <td class="num highlight-red">18</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">22</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">67</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/szczurkowski/2026january" target="_blank">szczurkowski</a></td>
+          <td class="num highlight-green">52</td>
+          <td class="num highlight-red">13</td>
+          <td class="num hours-watched">8,010</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">68</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/thaisavarez/2026january" target="_blank">thaisavarez</a></td>
+          <td class="num highlight-green">31</td>
+          <td class="num highlight-green">70</td>
+          <td class="num hours-watched">2,613</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">69</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/thorgal006/2026january" target="_blank">thorgal006</a></td>
+          <td class="num highlight-green">46</td>
+          <td class="num highlight-green">123</td>
+          <td class="num hours-watched">7,756</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">70</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/vantastisch/2026january" target="_blank">vantastisch</a></td>
+          <td class="num highlight-red">16</td>
+          <td class="num highlight-red">3</td>
+          <td class="num hours-watched">915</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">71</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/worldofchap/2026january" target="_blank">worldofchap</a></td>
+          <td class="num highlight-green">219</td>
+          <td class="num highlight-green">106</td>
+          <td class="num hours-watched">38,055</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">72</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/xboose100x/2026january" target="_blank">xboose100x</a></td>
+          <td class="num highlight-green">33</td>
+          <td class="num highlight-green">102</td>
+          <td class="num hours-watched">5,120</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">73</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/shumba/2026january" target="_blank">shumba</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">74</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/zackponch/2026january" target="_blank">zackponch</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">75</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/zerstgaming/2026january" target="_blank">zerstgaming</a></td>
+          <td class="num highlight-green">46</td>
+          <td class="num highlight-green">50</td>
+          <td class="num hours-watched">7,077</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">76</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/cliffterios/2026january" target="_blank">cliffterios</a></td>
+          <td class="num highlight-green">355</td>
+          <td class="num highlight-green">56</td>
+          <td class="num hours-watched">20,141</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">77</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/briittybear/2026january" target="_blank">briittybear</a></td>
+          <td class="num highlight-green">118</td>
+          <td class="num highlight-green">113</td>
+          <td class="num hours-watched">14,547</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">78</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/lokijimmyb/2026january" target="_blank">lokijimmyb</a></td>
+          <td class="num highlight-green">68</td>
+          <td class="num highlight-green">36</td>
+          <td class="num hours-watched">3,284</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">79</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/leator/2026january" target="_blank">leator</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">80</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/mrslarissa/2026january" target="_blank">mrslarissa</a></td>
+          <td class="num highlight-green">30</td>
+          <td class="num highlight-green">31</td>
+          <td class="num hours-watched">1,069</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">81</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/drfrenesy/2026january" target="_blank">drfrenesy</a></td>
+          <td class="num highlight-green">122</td>
+          <td class="num highlight-green">85</td>
+          <td class="num hours-watched">12,170</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">82</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/gothicsnowangel/2026january" target="_blank">gothicsnowangel</a></td>
+          <td class="num highlight-green">176</td>
+          <td class="num highlight-green">57</td>
+          <td class="num hours-watched">51,849</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">83</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/its_bitz/2026january" target="_blank">its_bitz</a></td>
+          <td class="num highlight-green">299</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">48,234</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">84</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/shockwavez3r0/2026january" target="_blank">shockwavez3r0</a></td>
+          <td class="num highlight-red">21</td>
+          <td class="num highlight-red">1</td>
+          <td class="num hours-watched">1,848</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">85</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/pushinwood/2026january" target="_blank">pushinwood</a></td>
+          <td class="num highlight-green">59</td>
+          <td class="num highlight-green">121</td>
+          <td class="num hours-watched">9,188</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">86</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/happykrakenx/2026january" target="_blank">happykrakenx</a></td>
+          <td class="num highlight-green">145</td>
+          <td class="num highlight-green">27</td>
+          <td class="num hours-watched">10,575</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">87</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/rusty_cracker/2026january" target="_blank">rusty_cracker</a></td>
+          <td class="num highlight-red">26</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">2,654</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">88</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/elbat_TV/2026january" target="_blank">elbat_TV</a></td>
+          <td class="num highlight-red">2</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">1</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">89</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/raccoonlamundo/2026january" target="_blank">raccoonlamundo</a></td>
+          <td class="num highlight-green">76</td>
+          <td class="num highlight-green">51</td>
+          <td class="num hours-watched">13,788</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">90</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/nessiedoes/2026january" target="_blank">nessiedoes</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">91</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/cyborgangel/2026january" target="_blank">cyborgangel</a></td>
+          <td class="num highlight-green">339</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">22,633</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">92</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/OffenddCamel/2026january" target="_blank">OffenddCamel</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">93</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/gameandgig/2026january" target="_blank">gameandgig</a></td>
+          <td class="num highlight-red">7</td>
+          <td class="num highlight-red">3</td>
+          <td class="num hours-watched">270</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">94</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/itswight/2026january" target="_blank">itswight</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">95</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/mizterlucas/2026january" target="_blank">mizterlucas</a></td>
+          <td class="num highlight-green">90</td>
+          <td class="num highlight-green">177</td>
+          <td class="num hours-watched">17,288</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">96</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/puddingb00m/2026january" target="_blank">puddingb00m</a></td>
+          <td class="num highlight-green">209</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">6,649</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">97</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/shipbroman/2026january" target="_blank">shipbroman</a></td>
+          <td class="num highlight-green">1,470</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">32,353</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">98</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/theravenarmed/2026january" target="_blank">theravenarmed</a></td>
+          <td class="num highlight-green">82</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">4,344</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">99</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/shotz/2026january" target="_blank">shotz</a></td>
+          <td class="num highlight-green">673</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">114,495</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">100</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/freasy1/2026january" target="_blank">freasy1</a></td>
+          <td class="num highlight-green">102</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">3,918</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">101</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/p4nzerblitz/2026january" target="_blank">p4nzerblitz</a></td>
+          <td class="num highlight-green">82</td>
+          <td class="num highlight-green">49</td>
+          <td class="num hours-watched">4,725</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">102</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/enno/2026january" target="_blank">enno</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">103</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/fi1es/2026january" target="_blank">fi1es</a></td>
+          <td class="num highlight-green">115</td>
+          <td class="num highlight-green">128</td>
+          <td class="num hours-watched">23,391</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">104</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/ebacon1_/2026january" target="_blank">ebacon1_</a></td>
+          <td class="num highlight-green">53</td>
+          <td class="num highlight-green">102</td>
+          <td class="num hours-watched">6,026</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">105</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/junkyard129/2026january" target="_blank">junkyard129</a></td>
+          <td class="num highlight-green">115</td>
+          <td class="num highlight-red">3</td>
+          <td class="num hours-watched">22,440</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">106</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/guunnerz/2026january" target="_blank">guunnerz</a></td>
+          <td class="num highlight-green">51</td>
+          <td class="num highlight-green">31</td>
+          <td class="num hours-watched">1,704</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">107</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/amnesya_tv/2026january" target="_blank">amnesya_tv</a></td>
+          <td class="num highlight-green">41</td>
+          <td class="num highlight-green">102</td>
+          <td class="num hours-watched">5,130</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">108</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/vulvyqueen/2026january" target="_blank">vulvyqueen</a></td>
+          <td class="num highlight-green">82</td>
+          <td class="num highlight-green">58</td>
+          <td class="num hours-watched">8,706</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">109</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/flux/2026january" target="_blank">flux</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">110</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/adropon85/2026january" target="_blank">adropon85</a></td>
+          <td class="num highlight-red">16</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">2,885</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">111</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/keepinittwisted/2026january" target="_blank">keepinittwisted</a></td>
+          <td class="num highlight-green">40</td>
+          <td class="num highlight-green">29</td>
+          <td class="num hours-watched">3,069</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">112</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/intraventus/2026january" target="_blank">intraventus</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">113</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/River/2026january" target="_blank">River</a></td>
+          <td class="num highlight-red">28</td>
+          <td class="num highlight-red">2</td>
+          <td class="num hours-watched">2,789</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">114</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/connor_concon/2026january" target="_blank">connor_concon</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">115</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/bracubi/2026january" target="_blank">bracubi</a></td>
+          <td class="num highlight-red">25</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">3,277</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">116</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/Fernwytch/2026january" target="_blank">Fernwytch</a></td>
+          <td class="num highlight-red">2</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">1</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">117</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/knightenator/2026january" target="_blank">knightenator</a></td>
+          <td class="num highlight-green">125</td>
+          <td class="num highlight-red">6</td>
+          <td class="num hours-watched">13,579</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">118</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/Jackbuzza/2026january" target="_blank">Jackbuzza</a></td>
+          <td class="num highlight-red">14</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">271</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">119</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/sponge/2026january" target="_blank">sponge</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">120</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/toonafeesh/2026january" target="_blank">toonafeesh</a></td>
+          <td class="num highlight-green">79</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">6,408</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">121</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/chloesaurascrafts/2026january" target="_blank">chloesaurascrafts</a></td>
+          <td class="num highlight-green">34</td>
+          <td class="num highlight-green">26</td>
+          <td class="num hours-watched">1,206</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">122</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/flotsam/2026january" target="_blank">flotsam</a></td>
+          <td class="num highlight-green">249</td>
+          <td class="num highlight-green">102</td>
+          <td class="num hours-watched">25,508</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">123</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/drrumza/2026january" target="_blank">drrumza</a></td>
+          <td class="num highlight-red">2</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">1</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">124</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/mrsam/2026january" target="_blank">mrsam</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">125</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/lf_maverick/2026january" target="_blank">lf_maverick</a></td>
+          <td class="num highlight-green">54</td>
+          <td class="num highlight-green">57</td>
+          <td class="num hours-watched">3,585</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">126</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/chorsot/2026january" target="_blank">chorsot</a></td>
+          <td class="num highlight-red">0</td>
+          <td class="num highlight-red">0</td>
+          <td class="num hours-watched">0</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">127</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/LeVraiDoffy/2026january" target="_blank">LeVraiDoffy</a></td>
+          <td class="num highlight-green">369</td>
+          <td class="num highlight-green">203</td>
+          <td class="num hours-watched">75,241</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">128</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/Esteri/2026january" target="_blank">Esteri</a></td>
+          <td class="num highlight-green">95</td>
+          <td class="num highlight-green">25</td>
+          <td class="num hours-watched">2,414</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">129</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/schubenn1337/2026january" target="_blank">schubenn1337</a></td>
+          <td class="num highlight-red">24</td>
+          <td class="num highlight-red">6</td>
+          <td class="num hours-watched">261</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">130</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/saint4sinner/2026january" target="_blank">saint4sinner</a></td>
+          <td class="num highlight-red">21</td>
+          <td class="num highlight-green">30</td>
+          <td class="num hours-watched">1,869</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">131</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/Elbat_/2026january" target="_blank">Elbat_</a></td>
+          <td class="num highlight-green">73</td>
+          <td class="num highlight-green">36</td>
+          <td class="num hours-watched">2,698</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">132</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/parzival/2026january" target="_blank">parzival</a></td>
+          <td class="num highlight-green">78</td>
+          <td class="num highlight-green">106</td>
+          <td class="num hours-watched">14,211</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">133</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/MeshaLKhaleDx/2026january" target="_blank">MeshaLKhaleDx</a></td>
+          <td class="num highlight-green">58</td>
+          <td class="num highlight-red">13</td>
+          <td class="num hours-watched">4,895</td>
+          <td class="num"><span class="pill fail">Fail</span></td>
+        </tr>
+        <tr>
+          <td class="num">134</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/Podognon/2026january" target="_blank">Podognon</a></td>
+          <td class="num highlight-green">94</td>
+          <td class="num highlight-green">56</td>
+          <td class="num hours-watched">5,337</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">135</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/jemmafoxsong/2026january" target="_blank">jemmafoxsong</a></td>
+          <td class="num highlight-green">80</td>
+          <td class="num highlight-green">77</td>
+          <td class="num hours-watched">12,548</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">136</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/rainorshinegaming/2026january" target="_blank">rainorshinegaming</a></td>
+          <td class="num highlight-green">61</td>
+          <td class="num highlight-green">110</td>
+          <td class="num hours-watched">13,303</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">137</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/valdaghan/2026january" target="_blank">valdaghan</a></td>
+          <td class="num highlight-green">79</td>
+          <td class="num highlight-green">78</td>
+          <td class="num hours-watched">7,319</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+        <tr>
+          <td class="num">138</td>
+          <td class="channel-name"><a href="https://sullygnome.com/channel/bigfrankie22/2026january" target="_blank">bigfrankie22</a></td>
+          <td class="num highlight-green">56</td>
+          <td class="num highlight-green">68</td>
+          <td class="num hours-watched">4,507</td>
+          <td class="num"><span class="pill pass">Pass</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="report-footer">
+    Data sourced from <a href="https://sullygnome.com" target="_blank">SullyGnome.com</a> &bull;
+    Requirements per <a href="https://www.seaofthieves.com/partner-programme" target="_blank">Sea of Thieves Partner Programme</a><br>
+    Report generated by Claude &bull; Sent to spellfall.indie@gmail.com
+  </div>
+
+</div>
+</body>
+</html>
