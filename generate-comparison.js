@@ -126,6 +126,399 @@ function parseAllReports(months) {
   return data;
 }
 
+// ─── HTML Generation ────────────────────────────────────────────────────────
+
+function generateComparisonHTML(data, months) {
+  const channelNames = Object.keys(data).sort();
+  const totalCreators = channelNames.length;
+
+  const dateRange = `${months[0].display} \u2014 ${months[months.length - 1].display} ${months[months.length - 1].year}`;
+
+  function fmt(n) {
+    return (n || 0).toLocaleString('en-US');
+  }
+
+  // Build cards
+  const cards = channelNames.map(name => {
+    const entries = data[name];
+    const failedAny = entries.some(e => !e.pass);
+    const status = failedAny ? 'failing' : 'passing';
+    const badgeClass = failedAny ? 'badge-fail' : 'badge-pass';
+    const badgeText = failedAny ? 'FAILING' : 'PASSING';
+
+    const rows = entries.map((e, i) => {
+      const viewerClass = e.avgViewers >= THRESHOLDS.avgViewers ? 'highlight-green' : 'highlight-red';
+      const streamedClass = e.hoursStreamed >= THRESHOLDS.hoursStreamed ? 'highlight-green' : 'highlight-red';
+      const statusIcon = e.pass
+        ? '<span class="status-pass">&#10003;</span>'
+        : '<span class="status-fail">&#10007;</span>';
+      const rowBg = i % 2 === 0 ? 'row-even' : 'row-odd';
+
+      return `            <tr class="${rowBg}">
+              <td class="cell-month">${e.month}</td>
+              <td class="cell-num ${viewerClass}">${fmt(e.avgViewers)}</td>
+              <td class="cell-num ${streamedClass}">${fmt(e.hoursStreamed)}</td>
+              <td class="cell-num cell-watched">${fmt(e.hoursWatched)}</td>
+              <td class="cell-num cell-status">${statusIcon}</td>
+            </tr>`;
+    }).join('\n');
+
+    const sullyUrl = `https://sullygnome.com/channel/${name}`;
+
+    return `      <div class="partner-card" data-status="${status}">
+        <div class="card-header">
+          <div class="card-title">
+            <a href="${sullyUrl}" target="_blank" class="channel-name">${name}</a>
+            <span class="game-label">\u2014 Sea of Thieves</span>
+          </div>
+          <span class="badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <table class="card-table">
+          <thead>
+            <tr>
+              <th class="th-month">Month</th>
+              <th class="th-num">Avg Viewers</th>
+              <th class="th-num">Hrs Streamed</th>
+              <th class="th-num">Hrs Watched</th>
+              <th class="th-num">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table>
+      </div>`;
+  }).join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea of Thieves Partner Programme \u2014 3-Month Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sot-bg: #0a0e14;
+    --sot-bg-card: #111820;
+    --sot-bg-row: #141c26;
+    --sot-bg-row-alt: #0f1620;
+    --sot-gold: #c9a44a;
+    --sot-gold-light: #e4c76e;
+    --sot-gold-dim: #8a6d2b;
+    --sot-teal: #2cb49c;
+    --sot-navy: #1a2535;
+    --sot-navy-light: #243040;
+    --sot-text: #d4cfc0;
+    --sot-text-dim: #7a7568;
+    --sot-text-bright: #f0ead8;
+    --sot-green: #3db86a;
+    --sot-green-bg: rgba(61, 184, 106, 0.12);
+    --sot-red: #c94444;
+    --sot-red-bg: rgba(201, 68, 68, 0.12);
+    --sot-border: rgba(201, 164, 74, 0.15);
+    --sot-border-strong: rgba(201, 164, 74, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sot-bg);
+    color: var(--sot-text);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(44, 180, 156, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(201, 164, 74, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .report-header {
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+  }
+
+  .report-header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sot-gold), transparent);
+    margin: 30px auto 0;
+  }
+
+  .report-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--sot-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-shadow: 0 2px 20px rgba(201, 164, 74, 0.2);
+  }
+
+  .report-subtitle {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--sot-text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .report-period {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--sot-gold-dim);
+    margin-top: 8px;
+  }
+
+  /* Filter Toolbar */
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--sot-bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--sot-border);
+  }
+
+  .toolbar-count {
+    color: var(--sot-gold);
+    font-size: 14px;
+  }
+
+  .toolbar-count strong {
+    font-weight: 700;
+  }
+
+  .toolbar-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toolbar-filter label {
+    color: var(--sot-text-dim);
+    font-size: 13px;
+  }
+
+  .toolbar-filter select {
+    background: var(--sot-navy);
+    color: var(--sot-text);
+    border: 1px solid var(--sot-border-strong);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-family: 'Crimson Text', serif;
+    cursor: pointer;
+  }
+
+  .toolbar-filter select:focus {
+    outline: 1px solid var(--sot-gold);
+  }
+
+  /* Partner Cards */
+
+  .partner-card {
+    background: var(--sot-bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--sot-border);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .partner-card.hidden {
+    display: none;
+  }
+
+  .card-header {
+    padding: 12px 16px;
+    background: var(--sot-bg-row);
+    border-bottom: 1px solid rgba(201, 164, 74, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  a.channel-name {
+    color: var(--sot-gold);
+    font-weight: 600;
+    font-size: 16px;
+    font-family: 'Crimson Text', serif;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  a.channel-name:hover {
+    color: var(--sot-teal);
+    border-bottom-color: var(--sot-teal);
+  }
+
+  .game-label {
+    color: var(--sot-text-dim);
+    font-size: 13px;
+  }
+
+  .badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .badge-pass {
+    background: var(--sot-green-bg);
+    color: var(--sot-green);
+    border: 1px solid rgba(61, 184, 106, 0.25);
+  }
+
+  .badge-fail {
+    background: var(--sot-red-bg);
+    color: var(--sot-red);
+    border: 1px solid rgba(201, 68, 68, 0.25);
+  }
+
+  /* Card Table */
+
+  .card-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .card-table thead tr {
+    border-bottom: 1px solid rgba(201, 164, 74, 0.1);
+  }
+
+  .card-table th {
+    padding: 10px 16px;
+    color: var(--sot-text-dim);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Crimson Text', serif;
+  }
+
+  .th-month { text-align: left; }
+  .th-num { text-align: right; }
+
+  .cell-month {
+    padding: 8px 16px;
+    color: var(--sot-text);
+    font-family: 'Crimson Text', serif;
+  }
+
+  .cell-num {
+    padding: 8px 16px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  .cell-watched { color: var(--sot-gold-light) !important; }
+
+  .cell-status { text-align: center !important; }
+
+  .highlight-green { color: var(--sot-green) !important; }
+  .highlight-red { color: var(--sot-red) !important; }
+
+  .status-pass { color: var(--sot-green); font-size: 16px; }
+  .status-fail { color: var(--sot-red); font-size: 16px; }
+
+  .row-even { background: var(--sot-bg-row-alt); }
+  .row-odd { background: var(--sot-bg-row); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="report-header">
+    <div class="report-title">Partner Programme</div>
+    <div class="report-subtitle">3-Month Comparison</div>
+    <div class="report-period">${dateRange}</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-count">Showing <strong id="visible-count">${totalCreators}</strong> of <strong>${totalCreators}</strong> creators</div>
+    <div class="toolbar-filter">
+      <label for="filter-select">Filter:</label>
+      <select id="filter-select" onchange="applyFilter()">
+        <option value="all">All Creators</option>
+        <option value="failing">Failing Only (any month)</option>
+        <option value="passing">Passing Only</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="cards-container">
+${cards}
+  </div>
+
+</div>
+
+<script>
+function applyFilter() {
+  var filter = document.getElementById('filter-select').value;
+  var cards = document.querySelectorAll('.partner-card');
+  var visible = 0;
+
+  cards.forEach(function(card) {
+    var status = card.getAttribute('data-status');
+    var show = filter === 'all'
+      || (filter === 'failing' && status === 'failing')
+      || (filter === 'passing' && status === 'passing');
+
+    if (show) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  document.getElementById('visible-count').textContent = visible;
+}
+</script>
+</body>
+</html>`;
+}
+
 // ─── Main ───────────────────────────────────────────────────────────────────
 
 function main() {
@@ -140,14 +533,16 @@ function main() {
 
   const data = parseAllReports(withFiles);
   const channelNames = Object.keys(data).sort();
-  console.log(`Parsed ${channelNames.length} channels`);
-  // Show first 3 as sample
-  channelNames.slice(0, 3).forEach(name => {
-    console.log(`\n${name}:`);
-    data[name].forEach(m => {
-      console.log(`  ${m.month}: viewers=${m.avgViewers}, streamed=${m.hoursStreamed}, watched=${m.hoursWatched}, pass=${m.pass}`);
-    });
-  });
+  const failingCount = channelNames.filter(name => data[name].some(e => !e.pass)).length;
+  const passingCount = channelNames.length - failingCount;
+
+  console.log(`\nParsed ${channelNames.length} channels: ${passingCount} passing, ${failingCount} failing`);
+
+  const html = generateComparisonHTML(data, withFiles);
+  const targetMonth = MONTH_NAMES[monthIndex];
+  const outputFile = `sot-comparison-${targetMonth}-${year}.html`;
+  fs.writeFileSync(outputFile, html, 'utf-8');
+  console.log(`\nComparison report saved to ${outputFile}`);
 }
 
 main();
