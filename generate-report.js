@@ -105,6 +105,112 @@ function parseArgs() {
   return { reportYear, reportMonth };
 }
 
+// ─── Scraper ─────────────────────────────────────────────────────────────────
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function randomDelay() {
+  return 3000 + Math.random() * 2000; // 3-5 seconds
+}
+
+async function scrapeChannel(page, channel, year, month) {
+  const sullyMonth = formatSullyMonth(year, month);
+  const url = `https://sullygnome.com/channel/${channel}/${sullyMonth}/games`;
+  const maxRetries = 3;
+  const backoffs = [5000, 15000, 30000];
+
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+
+      // Wait for Cloudflare challenge to clear if present
+      const title = await page.title();
+      if (title.includes('Just a moment')) {
+        await page.waitForFunction(
+          () => !document.title.includes('Just a moment'),
+          { timeout: 15000 }
+        );
+      }
+
+      // Wait for the games table to appear
+      const tableExists = await page.waitForSelector('#tblControl tbody tr', { timeout: 15000 }).then(() => true).catch(() => false);
+
+      if (!tableExists) {
+        return { avgViewers: 0, hoursStreamed: 0, hoursWatched: 0 };
+      }
+
+      // Extract Sea of Thieves row data
+      const data = await page.evaluate(() => {
+        const rows = document.querySelectorAll('#tblControl tbody tr');
+        for (const row of rows) {
+          const gameLink = row.querySelector('a[data-gamename]');
+          if (gameLink && gameLink.getAttribute('data-gamename').toLowerCase() === 'sea of thieves') {
+            const cells = row.querySelectorAll('td');
+            // cells: [0]=rank, [1]=game, [2]=stream time, [3]=watch time, [4]=avg viewers, [5]=peak viewers
+            const getValue = (cell) => {
+              const b = cell.querySelector('.TableCellValue b');
+              if (!b) return 0;
+              return parseInt(b.textContent.replace(/,/g, ''), 10) || 0;
+            };
+            return {
+              hoursStreamed: getValue(cells[2]),
+              hoursWatched: getValue(cells[3]),
+              avgViewers: getValue(cells[4]),
+            };
+          }
+        }
+        return null;
+      });
+
+      return data || { avgViewers: 0, hoursStreamed: 0, hoursWatched: 0 };
+
+    } catch (err) {
+      console.warn(`  [Attempt ${attempt + 1}/${maxRetries}] Error scraping ${channel} (${sullyMonth}): ${err.message}`);
+      if (attempt < maxRetries - 1) {
+        console.warn(`  Retrying in ${backoffs[attempt] / 1000}s...`);
+        await sleep(backoffs[attempt]);
+      }
+    }
+  }
+
+  console.error(`  FAILED after ${maxRetries} attempts: ${channel} (${sullyMonth}) — recording zeros`);
+  return { avgViewers: 0, hoursStreamed: 0, hoursWatched: 0 };
+}
+
+async function scrapeAllChannels(months) {
+  const browser = await chromium.launch({
+    headless: false,
+    args: ['--window-size=1280,800'],
+  });
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  });
+  const page = await context.newPage();
+
+  const results = {};
+  const total = CHANNELS.length;
+
+  for (let i = 0; i < CHANNELS.length; i++) {
+    const channel = CHANNELS[i];
+    results[channel] = {};
+
+    for (let m = 0; m < months.length; m++) {
+      const { year, month } = months[m];
+      const label = formatSullyMonth(year, month);
+      console.log(`[${i + 1}/${total}] ${channel} — ${label}${m > 0 ? ' (history)' : ''}`);
+
+      results[channel][label] = await scrapeChannel(page, channel, year, month);
+      await sleep(randomDelay());
+    }
+  }
+
+  await browser.close();
+  return results;
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -114,7 +220,14 @@ async function main() {
   console.log(`Report month: ${formatFullMonth(months[0].year, months[0].month)}`);
   console.log(`History:      ${formatDisplayMonth(months[1].year, months[1].month)}, ${formatDisplayMonth(months[2].year, months[2].month)}`);
   console.log(`Channels:     ${CHANNELS.length}`);
-  console.log(`SullyGnome URL sample: https://sullygnome.com/channel/${CHANNELS[0]}/${formatSullyMonth(months[0].year, months[0].month)}/games`);
+  console.log('');
+
+  // Phase 1: Scrape
+  const data = await scrapeAllChannels(months);
+
+  // Debug: print first channel result
+  const first = CHANNELS[0];
+  console.log(`\nSample result for ${first}:`, JSON.stringify(data[first], null, 2));
 }
 
 main().catch(err => {
