@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const nodemailer = require('nodemailer');
+const { Resend } = require('resend');
 const fs = require('fs');
 const path = require('path');
 
@@ -736,29 +736,21 @@ ${rows}
 // ─── Email ───────────────────────────────────────────────────────────────────
 
 async function sendReport(html, reportLabel) {
-  const host = process.env.SMTP_HOST;
-  const port = parseInt(process.env.SMTP_PORT || '587', 10);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const apiKey = process.env.RESEND_API_KEY || 're_hRYwWppv_Gv8bfuRGDXB9zcfioRv5wwzE';
 
-  if (!host || !user || !pass) {
-    console.warn('SMTP credentials not configured (SMTP_HOST, SMTP_USER, SMTP_PASS). Skipping email.');
-    return;
-  }
+  const resend = new Resend(apiKey);
 
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    auth: { user, pass },
-  });
-
-  await transporter.sendMail({
-    from: user,
+  const { error } = await resend.emails.send({
+    from: 'SoT Partner Report <onboarding@resend.dev>',
     to: EMAIL_TO,
     subject: `Sea of Thieves Partner Report — ${reportLabel}`,
     html,
   });
+
+  if (error) {
+    console.error('Failed to send email:', error);
+    return;
+  }
 
   console.log(`Email sent to ${EMAIL_TO}`);
 }
